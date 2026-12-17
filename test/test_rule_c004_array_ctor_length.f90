@@ -13,6 +13,8 @@ program test_rule_c004_array_ctor_length
         '    print *, [character(len=8) :: "ab", "cde"]', .false.)
     call check("variable of the same declared length", &
         '    print *, [character(len=3) :: sh, sh]', .false.)
+    call check("literals with a named constant length", &
+        '    print *, [character(len=nl) :: "ab", "cde"]', .false.)
     call check("deferred-length element", &
         '    print *, [character(len=8) :: dfr]', .true.)
     call check("shorter element", &
@@ -39,6 +41,7 @@ contains
             "    character(len=:), allocatable :: dfr"//new_line('a')// &
             "    character(len=3) :: sh"//new_line('a')// &
             "    integer :: n"//new_line('a')// &
+            "    integer, parameter :: nl = 8"//new_line('a')// &
             "    n = 8"//new_line('a')// &
             '    sh = "abc"'//new_line('a')// &
             '    dfr = "xyz"'//new_line('a')// &

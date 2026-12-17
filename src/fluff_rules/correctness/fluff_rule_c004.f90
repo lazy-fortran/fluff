@@ -96,8 +96,9 @@ contains
     end function typespec_length
 
     ! True if every element of the constructor provably has the type-spec
-    ! length: the length is an integer literal and each element is a string
-    ! literal or a variable declared with that same length.
+    ! length: the length is an integer literal or a named integer constant
+    ! declared in the file, and each element is a string literal or a
+    ! variable declared with that same length.
     recursive logical function elements_fit(ctx, ctor_index, ctor, length) &
         result(fit)
         type(fluff_ast_context_t), intent(in) :: ctx
@@ -108,7 +109,7 @@ contains
         integer :: k, e
 
         fit = .false.
-        if (.not. is_integer_literal(length)) return
+        if (.not. is_constant_length(ctx, ctor_index, length)) return
         if (.not. allocated(ctor%element_indices)) then
             fit = .true.
             return
@@ -179,6 +180,28 @@ contains
             end select
         end do
     end function declared_length
+
+    logical function is_constant_length(ctx, before, length) result(is_const)
+        type(fluff_ast_context_t), intent(in) :: ctx
+        integer, intent(in) :: before
+        character(len=*), intent(in) :: length
+
+        integer :: i
+
+        is_const = is_integer_literal(length)
+        if (is_const) return
+        do i = min(before, ctx%arena%size), 1, -1
+            if (.not. allocated(ctx%arena%entries(i)%node)) cycle
+            select type (d => ctx%arena%entries(i)%node)
+            type is (declaration_node)
+                if (.not. declares(d, length)) cycle
+                if (.not. allocated(d%type_name)) return
+                is_const = d%is_parameter .and. &
+                    index(to_lower_ascii(trim(d%type_name)), "integer") == 1
+                return
+            end select
+        end do
+    end function is_constant_length
 
     logical function declares(d, lname) result(found)
         type(declaration_node), intent(in) :: d
