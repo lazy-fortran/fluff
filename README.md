@@ -9,7 +9,7 @@ Status: prototype under development; not yet ready for production use.
 ## Features
 
 - Style rules `F001`-`F015`, performance rules `P001`-`P007` and correctness
-  rule `C001`; `C002` and `C003` are available but off by default
+  rules `C001` and `C004`; `C002` and `C003` are available but off by default
   (`--select C002,C003`).
 - `fluff check` with `--select`, `--ignore`, `--exclude`, `--fix`,
   `--show-fixes`, `--statistics` and stdin input via `-`.

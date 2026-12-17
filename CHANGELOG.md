@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **C004** correctness rule: reports a character array constructor with a
+  type-spec, such as `[character(len=n) :: s]`, whose elements may differ in
+  length from the type-spec. gfortran up to 16 gives such a constructor the
+  length of its first element when it becomes a temporary (GCC PR85547).
 - **C002** correctness rule: reports a division whose denominator cannot be
   shown non-zero on all paths reaching it (opt-in, off by default).
 - **C003** correctness rule: reports a `do while` loop with no proven bound, or

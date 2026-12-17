@@ -3,6 +3,7 @@ module fluff_rules
     use fluff_rule_c001, only: check_c001_undefined_var
     use fluff_rule_c002, only: check_c002_unguarded_division
     use fluff_rule_c003, only: check_c003_unbounded_loop
+    use fluff_rule_c004, only: check_c004_array_ctor_length
     use fluff_rule_f009, only: check_f009_inconsistent_intent_impl
     use fluff_rule_file_context, only: set_current_file_context
     use fluff_rule_f001, only: check_f001_implicit_none
@@ -126,7 +127,7 @@ contains
     function get_correctness_rules() result(rules)
         type(rule_info_t), allocatable :: rules(:)
 
-        allocate (rules(3))
+        allocate (rules(4))
 
         rules(1) = rule_info_t(code="C001", name="undefined-variable", &
             description="Use of undefined variable", &
@@ -152,6 +153,14 @@ contains
             default_enabled=.false., fixable=.false., &
             severity=SEVERITY_WARNING, &
             check=check_c003_unbounded_loop)
+
+        rules(4) = rule_info_t(code="C004", name="array-constructor-length-mismatch", &
+            description="Character array constructor elements may differ "// &
+            "in length from the type-spec", &
+            category=CATEGORY_CORRECTNESS, subcategory="portability", &
+            default_enabled=.true., fixable=.false., &
+            severity=SEVERITY_WARNING, &
+            check=check_c004_array_ctor_length)
     end function get_correctness_rules
 
     subroutine populate_style_rules(rules)
