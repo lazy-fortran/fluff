@@ -8,7 +8,7 @@ module fluff_rule_c004
     use fluff_diagnostics, only: diagnostic_t, create_diagnostic, SEVERITY_WARNING
     use fluff_rule_diagnostic_utils, only: push_diagnostic, to_lower_ascii
     use fluff_rule_file_context, only: current_filename
-    use fortfront, only: array_literal_node, declaration_node, identifier_node, &
+    use fortfront_ast, only: array_literal_node, declaration_node, identifier_node, &
         literal_node
     implicit none
     private

@@ -1,6 +1,8 @@
 program test_fortfront_trivia_smoke
     use fluff_ast, only: create_ast_context, fluff_ast_context_t
-    use fortfront, only: token_t, trivia_token_t, tokenize_core_with_trivia
+    use fortfront_compiler, only: token_t
+    use lexer_core, only: trivia_token_t
+    use fortfront_lexer, only: tokenize_core_with_trivia
     use lexer_token_types, only: TK_NEWLINE, TK_WHITESPACE
     implicit none
 

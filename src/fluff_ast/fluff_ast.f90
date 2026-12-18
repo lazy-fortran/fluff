@@ -1,22 +1,19 @@
 module fluff_ast
     ! AST manipulation and traversal (fortfront wrapper)
     use fluff_core, only: source_range_t
-    use fortfront, only: &
-        ast_arena_t, semantic_context_t, &
-        tooling_load_ast_from_string, tooling_parse_options_t, &
-        create_semantic_context, analyze_program, &
-        get_node_type_id_from_arena, get_node_location, get_children, &
-        set_source_text, has_source_text, get_source_text, get_source_line, &
-        get_source_range, &
-        get_trivia_for_ast_node, trivia_t, &
+    use fortfront_ast, only: ast_arena_t, analyze_program, get_node_type_id_from_arena, &
+        get_node_location, get_children, set_source_text, has_source_text, &
+        get_source_text, get_source_line, get_source_range, get_trivia_for_ast_node, &
+        trivia_t, use_statement_node
+    use fortfront_semantic, only: semantic_context_t, create_semantic_context, &
         symbol_info_t, get_symbols_in_scope, get_all_symbols, is_symbol_defined, &
-        lookup_symbol, &
-        variable_usage_info_t, create_variable_usage_info, &
-        get_variables_in_expression, &
-        get_identifiers_in_subtree, &
-        use_statement_node, &
-        NODE_PROGRAM, NODE_FUNCTION_DEF, NODE_ASSIGNMENT, NODE_BINARY_OP, &
-        NODE_IDENTIFIER, NODE_LITERAL, NODE_ARRAY_LITERAL, &
+        lookup_symbol
+    use fortfront_tooling, only: tooling_load_ast_from_string, tooling_parse_options_t
+    use variable_usage_tracker_module, only: variable_usage_info_t, &
+        create_variable_usage_info, get_variables_in_expression, &
+        get_identifiers_in_subtree
+    use fortfront_types, only: NODE_PROGRAM, NODE_FUNCTION_DEF, NODE_ASSIGNMENT, &
+        NODE_BINARY_OP, NODE_IDENTIFIER, NODE_LITERAL, NODE_ARRAY_LITERAL, &
         NODE_CALL_OR_SUBSCRIPT, NODE_SUBROUTINE_DEF, NODE_SUBROUTINE_CALL, &
         NODE_DECLARATION, NODE_PARAMETER_DECLARATION, NODE_IF, NODE_DO_LOOP, &
         NODE_DO_WHILE, NODE_SELECT_CASE, NODE_CASE_BLOCK, NODE_MODULE, &

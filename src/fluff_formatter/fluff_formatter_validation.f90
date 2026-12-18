@@ -1,6 +1,9 @@
 module fluff_formatter_validation
-    use fortfront, only: lex_source, parse_tokens, create_ast_arena, emit_fortran, &
-        token_t, ast_arena_t
+    use fortfront_lexer, only: lex_source
+    use parser_api, only: parse_tokens
+    use fortfront_ast, only: create_ast_arena, ast_arena_t
+    use codegen_api, only: emit_fortran
+    use fortfront_compiler, only: token_t
     use lexer_token_types, only: TK_NEWLINE, TK_COMMENT
     implicit none
     private

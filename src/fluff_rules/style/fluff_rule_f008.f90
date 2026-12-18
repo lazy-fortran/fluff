@@ -3,9 +3,8 @@ module fluff_rule_f008
     use fluff_diagnostics, only: diagnostic_t, create_diagnostic, SEVERITY_WARNING
     use fluff_rule_diagnostic_utils, only: push_diagnostic, to_lower_ascii
     use fluff_rule_file_context, only: current_filename
-    use fortfront, only: declaration_node, function_def_node, identifier_node, &
-        interface_block_node, parameter_declaration_node, &
-        subroutine_def_node
+    use fortfront_ast, only: declaration_node, function_def_node, identifier_node, &
+        interface_block_node, parameter_declaration_node, subroutine_def_node
     use ast_nodes_data, only: mixed_construct_container_node
     implicit none
     private

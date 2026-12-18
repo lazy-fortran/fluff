@@ -7,7 +7,9 @@ module fluff_rule_f010
     use fluff_text_helpers, only: starts_with
     use fluff_token_helpers, only: token_location, first_nontrivia_in_line, &
         next_nontrivia_same_line
-    use fortfront, only: comment_node, goto_node, token_t, tokenize_core_with_trivia
+    use fortfront_ast, only: comment_node, goto_node
+    use fortfront_compiler, only: token_t
+    use fortfront_lexer, only: tokenize_core_with_trivia
     use ast_nodes_data, only: mixed_construct_container_node
     use lexer_token_types, only: TK_KEYWORD, TK_NEWLINE, TK_NUMBER, TK_OPERATOR, &
         TK_WHITESPACE, TK_COMMENT
