@@ -5,7 +5,7 @@ module fluff_rule_identifier_checks
     use fluff_rule_file_context, only: current_filename
     use fluff_rule_symbol_collect, only: collect_declared_names, is_in_same_unit, &
         is_in_subtree, name_in_list
-    use fortfront, only: identifier_node
+    use fortfront_ast, only: identifier_node
     implicit none
     private
 

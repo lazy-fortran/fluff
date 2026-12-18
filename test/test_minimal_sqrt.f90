@@ -1,5 +1,6 @@
 program test_minimal_sqrt
-    use fortfront, only: transform_lazy_fortran_string_with_format, format_options_t
+    use fortfront_transform, only: transform_lazy_fortran_string_with_format, &
+        format_options_t
     implicit none
 
     character(len=:), allocatable :: source_code, formatted_code, error_msg

@@ -2,10 +2,13 @@ module fluff_incremental_analyzer
     use fluff_core
     use fluff_lsp_performance
     use fluff_incremental_types
-    use fortfront, only: ast_arena_t, semantic_context_t, token_t, &
-        lex_source, parse_tokens, analyze_semantics, &
-        create_ast_arena, create_semantic_context, &
-        get_identifiers_in_subtree
+    use fortfront_ast, only: ast_arena_t, create_ast_arena
+    use fortfront_semantic, only: semantic_context_t, analyze_semantics, &
+        create_semantic_context
+    use fortfront_compiler, only: token_t
+    use fortfront_lexer, only: lex_source
+    use parser_api, only: parse_tokens
+    use variable_usage_tracker_module, only: get_identifiers_in_subtree
     implicit none
     private
 

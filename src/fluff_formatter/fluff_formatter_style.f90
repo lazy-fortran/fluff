@@ -1,9 +1,12 @@
 module fluff_formatter_style
     use fluff_ast, only: NODE_MODULE, NODE_DERIVED_TYPE, NODE_INTERFACE_BLOCK, &
         NODE_USE_STATEMENT, get_use_module_name
-    use fortfront, only: lex_source, parse_tokens, create_ast_arena, token_t, &
-        ast_arena_t, get_node_type_id_from_arena, get_children, &
-        format_options_t
+    use fortfront_lexer, only: lex_source
+    use parser_api, only: parse_tokens
+    use fortfront_ast, only: create_ast_arena, ast_arena_t, get_node_type_id_from_arena, &
+        get_children
+    use fortfront_compiler, only: token_t
+    use fortfront_transform, only: format_options_t
     use lexer_api, only: to_lower
     implicit none
     private

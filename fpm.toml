@@ -8,7 +8,7 @@ copyright = "Copyright 2025, Christopher Albert"
 
 [dependencies]
 fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "a4bcac278460bead85d9d1b528b439349f513616" }
-fortfront = { git = "https://github.com/lazy-fortran/fortfront.git", rev = "3371dfcbdd9d25504d59b286d8b81531e3560502" }
+fortfront = { git = "https://github.com/lazy-fortran/fortfront.git", rev = "a928eaac9ec6cde2df64feef0a70521565e9cf92" }
 
 [dev-dependencies]
 test-drive = { git = "https://github.com/fortran-lang/test-drive.git" }

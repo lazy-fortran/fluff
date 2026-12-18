@@ -4,7 +4,8 @@ module fluff_rule_f011
     use fluff_diagnostics, only: diagnostic_t, create_diagnostic, SEVERITY_INFO
     use fluff_rule_diagnostic_utils, only: push_diagnostic, to_lower_ascii
     use fluff_rule_file_context, only: current_filename
-    use fortfront, only: token_t, tokenize_core_with_trivia
+    use fortfront_compiler, only: token_t
+    use fortfront_lexer, only: tokenize_core_with_trivia
     use lexer_token_types, only: TK_IDENTIFIER, TK_KEYWORD
     implicit none
     private

@@ -1,6 +1,12 @@
 module fluff_formatter_visitor
     ! AST visitor for custom formatting
-    use fortfront
+    use fortfront_ast
+    use fortfront_lexer
+    use fortfront_semantic
+    use fortfront_tooling
+    use fortfront_transform
+    use fortfront_types
+    use fortfront_compiler
     implicit none
     private
 

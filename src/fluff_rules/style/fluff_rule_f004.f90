@@ -6,7 +6,9 @@ module fluff_rule_f004
     use fluff_rule_file_context, only: current_filename
     use fluff_rule_trivia_utils, only: location_buffer_t, location_buffer_init, &
         location_buffer_push, location_buffer_finish
-    use fortfront, only: token_t, tokenize_core_with_trivia, trivia_token_t
+    use fortfront_compiler, only: token_t
+    use fortfront_lexer, only: tokenize_core_with_trivia
+    use lexer_core, only: trivia_token_t
     use lexer_token_types, only: TK_NEWLINE, TK_WHITESPACE
     implicit none
     private

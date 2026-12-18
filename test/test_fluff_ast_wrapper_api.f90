@@ -1,7 +1,8 @@
 program test_fluff_ast_wrapper_api
     use fluff_ast, only: create_ast_context, fluff_ast_context_t, fluff_trivia_t, &
         NODE_ASSIGNMENT
-    use fortfront, only: CST_COMMENT, CST_NEWLINE, CST_WHITESPACE, symbol_info_t
+    use fortfront_ast, only: CST_COMMENT, CST_NEWLINE, CST_WHITESPACE
+    use fortfront_semantic, only: symbol_info_t
     implicit none
 
     logical :: all_passed

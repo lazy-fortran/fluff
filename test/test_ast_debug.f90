@@ -1,5 +1,11 @@
 program test_ast_debug
-    use fortfront
+    use fortfront_ast
+    use fortfront_lexer
+    use fortfront_semantic
+    use fortfront_tooling
+    use fortfront_transform
+    use fortfront_types
+    use fortfront_compiler
     implicit none
 
     type(ast_arena_t) :: arena
