@@ -3,8 +3,8 @@ module fluff_lsp_hover
     use fluff_ast
     use fluff_linter
     use fluff_lsp_intrinsics, only: intrinsic_info_t, get_intrinsic_info
-    use fortfront, only: symbol_info_t, mono_type_t, TINT, TREAL, TCHAR, &
-        TLOGICAL, TFUN, TARRAY
+    use fortfront_semantic, only: symbol_info_t, TFUN
+    use fortfront_compiler, only: mono_type_t, TINT, TREAL, TCHAR, TLOGICAL, TARRAY
     implicit none
     private
 

@@ -3,11 +3,11 @@ module fluff_rule_p004
     use fluff_diagnostics, only: diagnostic_t, create_diagnostic, SEVERITY_INFO
     use fluff_rule_diagnostic_utils, only: push_diagnostic, to_lower_ascii
     use fluff_rule_file_context, only: current_filename
-    use fortfront, only: allocate_statement_node, call_or_subscript_node, &
-        declaration_node, error_stop_node, function_def_node, &
-        identifier_node, print_statement_node, read_statement_node, &
-        stop_node, subroutine_call_node, subroutine_def_node, &
-        symbol_info_t, write_statement_node
+    use fortfront_ast, only: allocate_statement_node, call_or_subscript_node, &
+        declaration_node, error_stop_node, function_def_node, identifier_node, &
+        print_statement_node, read_statement_node, stop_node, subroutine_call_node, &
+        subroutine_def_node, write_statement_node
+    use fortfront_semantic, only: symbol_info_t
     implicit none
     private
 

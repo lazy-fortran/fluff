@@ -6,7 +6,7 @@ module fluff_rule_f012
     use fluff_rule_file_context, only: current_filename
     use fluff_text_helpers, only: has_lowercase, has_uppercase, is_lowercase_letter, &
         is_uppercase_letter
-    use fortfront, only: declaration_node
+    use fortfront_ast, only: declaration_node
     use ast_nodes_data, only: mixed_construct_container_node
     implicit none
     private

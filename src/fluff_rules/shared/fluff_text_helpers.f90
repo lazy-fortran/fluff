@@ -1,6 +1,6 @@
 module fluff_text_helpers
     use fluff_core, only: source_range_t
-    use fortfront, only: token_t
+    use fortfront_compiler, only: token_t
     use lexer_token_types, only: TK_NEWLINE, TK_WHITESPACE
     implicit none
     private

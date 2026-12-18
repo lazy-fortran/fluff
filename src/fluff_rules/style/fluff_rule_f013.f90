@@ -4,7 +4,8 @@ module fluff_rule_f013
     use fluff_rule_diagnostic_utils, only: push_diagnostic
     use fluff_rule_file_context, only: current_filename
     use fluff_token_helpers, only: token_location_point
-    use fortfront, only: token_t, tokenize_core_with_trivia
+    use fortfront_compiler, only: token_t
+    use fortfront_lexer, only: tokenize_core_with_trivia
     use lexer_token_types, only: TK_OPERATOR
     implicit none
     private

@@ -14,7 +14,7 @@ module fluff_rule_c002
     use fluff_diagnostics, only: diagnostic_t, create_diagnostic, SEVERITY_WARNING
     use fluff_rule_diagnostic_utils, only: push_diagnostic, to_lower_ascii
     use fluff_rule_file_context, only: current_filename
-    use fortfront, only: binary_op_node, if_node, literal_node, identifier_node, &
+    use fortfront_ast, only: binary_op_node, if_node, literal_node, identifier_node, &
         call_or_subscript_node, assignment_node, declaration_node
     implicit none
     private

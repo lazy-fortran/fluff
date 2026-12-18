@@ -18,7 +18,7 @@ module fluff_formatter
     use fluff_formatter_validation, only: validate_format_with_emit, &
         compare_semantics_with_emit, &
         analyze_format_diff_with_tokens
-    use fortfront, only: format_options_t
+    use fortfront_transform, only: format_options_t
     implicit none
     private
 
@@ -129,7 +129,7 @@ contains
         use codegen_api, only: get_indent_config, get_line_length_config, &
             get_type_standardization, set_indent_config, &
             set_line_length_config, set_type_standardization
-        use fortfront, only: emit_fortran
+        use codegen_api, only: emit_fortran
         class(formatter_engine_t), intent(in) :: this
         type(fluff_ast_context_t), intent(inout) :: ast_ctx
         character(len=:), allocatable, intent(out) :: formatted_code
@@ -249,7 +249,7 @@ contains
         use codegen_api, only: get_indent_config, get_line_length_config, &
             get_type_standardization, set_indent_config, &
             set_line_length_config, set_type_standardization
-        use fortfront, only: emit_fortran
+        use codegen_api, only: emit_fortran
         class(formatter_engine_t), intent(in) :: this
         type(fluff_ast_context_t), intent(inout) :: ast_ctx
         integer, intent(in) :: start_line, end_line

@@ -2,13 +2,14 @@ module fluff_dependency_analysis
     use fluff_core
     use fluff_diagnostics
     use fluff_ast
-    use fortfront, only: ast_arena_t, semantic_context_t, &
-        lex_source, parse_tokens, analyze_semantics, &
-        create_ast_arena, create_semantic_context, &
-        use_statement_node, module_node, &
-        get_node_type_id_from_arena, &
-        get_identifiers_in_subtree, &
-        visit_node_at, token_t
+    use fortfront_ast, only: ast_arena_t, create_ast_arena, use_statement_node, &
+        module_node, get_node_type_id_from_arena, visit_node_at
+    use fortfront_semantic, only: semantic_context_t, analyze_semantics, &
+        create_semantic_context
+    use fortfront_lexer, only: lex_source
+    use parser_api, only: parse_tokens
+    use variable_usage_tracker_module, only: get_identifiers_in_subtree
+    use fortfront_compiler, only: token_t
     implicit none
     private
 
