@@ -2,6 +2,8 @@ module fluff_analysis_cache
     use fluff_core
     use fluff_lsp_performance
     use fluff_string_utils
+    use fortstd_status, only: status_t
+    use fortstd_system, only: folder_create
     implicit none
     private
 
@@ -717,6 +719,7 @@ contains
         class(analysis_cache_t), intent(inout) :: this
 
         integer :: unit, iostat
+        type(status_t) :: status
 
         ! Actually save cache metadata to disk
         this%persistence_enabled = .true.
@@ -725,7 +728,7 @@ contains
         if (allocated(this%cache_file_path) .and. this%entry_count > 0) then
             ! Ensure cache directory exists
             if (allocated(this%cache_dir)) then
-                call execute_command_line("mkdir -p "//trim(this%cache_dir), wait=.true.)
+                call folder_create(trim(this%cache_dir), status, parents=.true.)
             end if
 
             open (newunit=unit, file=this%cache_file_path, status='replace', iostat=iostat)
