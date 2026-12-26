@@ -7,26 +7,24 @@ module fluff_dead_code_detection
     use ast_nodes_bounds, only: array_bounds_node, range_expression_node
     use ast_nodes_misc, only: module_procedure_node, visibility_statement_node
     use ast_nodes_transfer, only: goto_node
-    use fortfront, only: ast_arena_t, semantic_context_t, &
-        lex_source, parse_tokens, analyze_semantics, &
-        create_ast_arena, create_semantic_context, &
-        declaration_node, identifier_node, assignment_node, &
-        function_def_node, subroutine_def_node, &
-        return_node, stop_node, if_node, &
-        ast_node, program_node, binary_op_node, &
-        call_or_subscript_node, subroutine_call_node, &
-        literal_node, print_statement_node, do_loop_node, &
-        do_while_node, select_case_node, derived_type_node, &
-        case_block_node, case_range_node, case_default_node, &
-        interface_block_node, module_node, use_statement_node, &
-        include_statement_node, parameter_declaration_node, &
-        allocate_statement_node, deallocate_statement_node, &
-        contains_node, &
-        LITERAL_INTEGER, LITERAL_LOGICAL, get_node_type_id_from_arena, &
-        symbol_reference_t, &
-        NODE_RETURN, NODE_STOP, NODE_ERROR_STOP, NODE_CYCLE, NODE_EXIT, &
-        visit_node_at, get_node_type_id, &
-        call_graph_t, build_call_graph_from_arena, is_procedure_used
+    use fortfront_ast, only: ast_arena_t, create_ast_arena, declaration_node, &
+        identifier_node, assignment_node, function_def_node, subroutine_def_node, &
+        return_node, stop_node, if_node, ast_node, program_node, binary_op_node, &
+        call_or_subscript_node, subroutine_call_node, literal_node, print_statement_node, &
+        do_loop_node, do_while_node, select_case_node, derived_type_node, &
+        case_block_node, case_range_node, case_default_node, interface_block_node, &
+        module_node, use_statement_node, include_statement_node, &
+        parameter_declaration_node, allocate_statement_node, deallocate_statement_node, &
+        contains_node, LITERAL_INTEGER, LITERAL_LOGICAL, get_node_type_id_from_arena, &
+        visit_node_at, get_node_type_id
+    use fortfront_semantic, only: semantic_context_t, analyze_semantics, &
+        create_semantic_context, symbol_reference_t
+    use fortfront_lexer, only: lex_source
+    use parser_api, only: parse_tokens
+    use fortfront_types, only: NODE_RETURN, NODE_STOP, NODE_ERROR_STOP, NODE_CYCLE, &
+        NODE_EXIT
+    use call_graph_module, only: call_graph_t, &
+        build_call_graph_from_arena => build_call_graph, is_procedure_used
 
     implicit none
     private
@@ -67,7 +65,7 @@ contains
 
     function detector_analyze_source_ast(this, source_code, file_path) &
             result(found_dead_code)
-        use fortfront, only: token_t
+        use fortfront_compiler, only: token_t
         class(dead_code_detector_t), intent(inout) :: this
         character(len=*), intent(in) :: source_code
         character(len=*), intent(in) :: file_path

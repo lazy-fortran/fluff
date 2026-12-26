@@ -1,9 +1,8 @@
 module fluff_rule_symbol_collect
     use fluff_ast, only: fluff_ast_context_t
-    use fortfront, only: ast_arena_t, call_or_subscript_node, declaration_node, &
+    use fortfront_ast, only: ast_arena_t, call_or_subscript_node, declaration_node, &
         do_loop_node, function_def_node, get_children, identifier_node, &
-        parameter_declaration_node, program_node, &
-        subroutine_def_node
+        parameter_declaration_node, program_node, subroutine_def_node
     implicit none
     private
 

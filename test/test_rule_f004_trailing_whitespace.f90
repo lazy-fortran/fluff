@@ -1,7 +1,9 @@
 program test_rule_f004_trailing_whitespace
     use fluff_diagnostics, only: diagnostic_t
     use fluff_linter, only: linter_engine_t, create_linter_engine
-    use fortfront, only: token_t, trivia_token_t, tokenize_core_with_trivia
+    use fortfront_compiler, only: token_t
+    use lexer_core, only: trivia_token_t
+    use fortfront_lexer, only: tokenize_core_with_trivia
     use lexer_token_types, only: TK_NEWLINE, TK_WHITESPACE
     use test_support, only: assert_equal_int
     implicit none

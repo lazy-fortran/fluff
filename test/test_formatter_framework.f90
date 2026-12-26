@@ -2,7 +2,7 @@ program test_formatter_framework
     ! RED: Test AST-based formatter framework
     use fluff_core
     use fluff_formatter
-    use fortfront, only: format_options_t
+    use fortfront_transform, only: format_options_t
     implicit none
 
     print *, "Testing formatter framework (RED phase)..."

@@ -3,11 +3,9 @@ module fluff_rule_p001
     use fluff_diagnostics, only: diagnostic_t, create_diagnostic, SEVERITY_WARNING
     use fluff_rule_diagnostic_utils, only: push_diagnostic, to_lower_ascii
     use fluff_rule_file_context, only: current_filename
-    use fortfront, only: assignment_node, call_or_subscript_node, do_loop_node, &
-        identifier_node, binary_op_node, if_node, &
-        select_case_node, &
-        case_block_node, case_default_node, where_node, &
-        print_statement_node, subroutine_call_node
+    use fortfront_ast, only: assignment_node, call_or_subscript_node, do_loop_node, &
+        identifier_node, binary_op_node, if_node, select_case_node, case_block_node, &
+        case_default_node, where_node, print_statement_node, subroutine_call_node
     implicit none
     private
 

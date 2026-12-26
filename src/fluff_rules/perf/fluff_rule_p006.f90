@@ -4,7 +4,7 @@ module fluff_rule_p006
     use fluff_diagnostics, only: diagnostic_t, create_diagnostic, SEVERITY_WARNING
     use fluff_rule_diagnostic_utils, only: push_diagnostic
     use fluff_rule_file_context, only: current_filename
-    use fortfront, only: allocate_statement_node, assignment_node, binary_op_node, &
+    use fortfront_ast, only: allocate_statement_node, assignment_node, binary_op_node, &
         call_or_subscript_node, deallocate_statement_node, do_loop_node
     implicit none
     private

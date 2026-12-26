@@ -5,10 +5,9 @@ module fluff_rule_f001
         create_diagnostic, SEVERITY_WARNING
     use fluff_rule_file_context, only: current_filename
     use fluff_rule_diagnostic_utils, only: push_diagnostic
-    use fortfront, only: comment_node, declaration_node, directive_node, &
-        function_def_node, implicit_statement_node, &
-        interface_block_node, module_node, program_node, &
-        subroutine_def_node, use_statement_node
+    use fortfront_ast, only: comment_node, declaration_node, directive_node, &
+        function_def_node, implicit_statement_node, interface_block_node, module_node, &
+        program_node, subroutine_def_node, use_statement_node
     implicit none
     private
 
