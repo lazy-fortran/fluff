@@ -4,7 +4,7 @@ fluff is an experimental linter and formatter for Fortran. It analyses source
 through the [fortfront](https://github.com/lazy-fortran/fortfront) parser, AST
 and semantic analysis instead of text matching.
 
-Status: prototype under development; not yet ready for production use.
+Status: prototype, to be replaced by [fortcheck](https://github.com/lazy-fortran/fortcheck) and [fortfmt](https://github.com/lazy-fortran/fortfmt), see the [roadmap](ROADMAP.md).
 
 ## Features
 
