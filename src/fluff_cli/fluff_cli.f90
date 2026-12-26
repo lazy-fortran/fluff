@@ -1,6 +1,9 @@
 module fluff_cli
     ! Command-line interface
     use fluff_core, only: fluff_version_t, get_fluff_version
+    use fortstd_status, only: status_t
+    use fortstd_string, only: string_list_t
+    use fortstd_system, only: folder_exists, folder_list, KIND_FILE, KIND_FOLDER
     use fluff_linter, only: create_linter_engine, linter_engine_t
     use fluff_formatter, only: create_formatter_engine, formatter_engine_t
     use fluff_config, only: create_default_config, fluff_config_t
@@ -53,7 +56,6 @@ module fluff_cli
 
     ! Public procedures
     public :: create_cli_app
-    public :: path_is_directory
     public :: expand_file_arguments
     public :: path_matches_pattern
     public :: glob_match
@@ -314,77 +316,47 @@ contains
 
     end subroutine read_stdin
 
-    ! Check if a path is a directory by attempting to list its contents
-    function path_is_directory(path) result(is_dir)
-        character(len=*), intent(in) :: path
-        logical :: is_dir
-
-        character(len=4096) :: temp_file
-        integer :: exit_status
-
-        is_dir = .false.
-        temp_file = "/tmp/fluff_isdir_"//trim(int_to_str(getpid()))//".txt"
-
-        call execute_command_line("test -d "//trim(path)//" && echo y > "// &
-            trim(temp_file)//" 2>/dev/null", wait=.true., &
-            exitstat=exit_status)
-
-        is_dir = (exit_status == 0)
-        call execute_command_line("rm -f "//trim(temp_file), wait=.true.)
-
-    end function path_is_directory
-
-    ! Find Fortran files recursively in a directory
-    subroutine find_fortran_files_in_directory(dir_path, files, file_count)
+    ! The Fortran files in a folder and the folders in it, links not followed
+    recursive subroutine find_fortran_files_in_directory(dir_path, files)
         character(len=*), intent(in) :: dir_path
         character(len=:), allocatable, intent(inout) :: files(:)
-        integer, intent(out) :: file_count
 
-        character(len=4096) :: temp_file, line
-        character(len=:), allocatable :: find_cmd
-        integer :: unit, iostat_val
+        type(string_list_t) :: names
+        integer, allocatable :: kinds(:)
+        type(status_t) :: status
+        character(len=:), allocatable :: prefix
+        integer :: i
 
-        file_count = 0
-        temp_file = "/tmp/fluff_find_output_"//trim(int_to_str(getpid()))//".txt"
-
-        find_cmd = "find "//trim(dir_path)//" -type f \( "// &
-            "-name '*.f90' -o -name '*.F90' -o "// &
-            "-name '*.f95' -o -name '*.F95' -o "// &
-            "-name '*.f03' -o -name '*.F03' -o "// &
-            "-name '*.f08' -o -name '*.F08' -o "// &
-            "-name '*.f' -o -name '*.F' -o "// &
-            "-name '*.for' -o -name '*.FOR' "// &
-            "\) 2>/dev/null > "//trim(temp_file)
-
-        call execute_command_line(find_cmd, wait=.true.)
-
-        open (newunit=unit, file=trim(temp_file), status="old", action="read", &
-            iostat=iostat_val)
-        if (iostat_val /= 0) then
-            call execute_command_line("rm -f "//trim(temp_file), wait=.true.)
-            return
-        end if
-
-        do
-            read (unit, '(A)', iostat=iostat_val) line
-            if (iostat_val /= 0) exit
-            if (len_trim(line) > 0) then
-                call add_file_to_list(files, trim(line))
-                file_count = file_count + 1
+        call folder_list(dir_path, names, kinds, status)
+        if (.not. status%ok()) return
+        prefix = dir_path
+        if (prefix(len(prefix):) /= "/") prefix = prefix//"/"
+        do i = 1, names%n
+            if (kinds(i) == KIND_FOLDER) then
+                call find_fortran_files_in_directory(prefix//names%items(i)%s, files)
+            else if (kinds(i) == KIND_FILE) then
+                if (is_fortran_name(names%items(i)%s)) &
+                    call add_file_to_list(files, prefix//names%items(i)%s)
             end if
         end do
 
-        close (unit)
-        call execute_command_line("rm -f "//trim(temp_file), wait=.true.)
-
     end subroutine find_fortran_files_in_directory
 
-    ! Get process ID for unique temp file names
-    function getpid() result(pid)
-        integer :: pid
-        call system_clock(count=pid)
-        pid = mod(pid, 100000)
-    end function getpid
+    pure logical function is_fortran_name(name)
+        character(len=*), intent(in) :: name
+
+        integer :: dot
+
+        is_fortran_name = .false.
+        dot = index(name, ".", back=.true.)
+        if (dot == 0) return
+        select case (name(dot + 1:))
+        case ("f90", "F90", "f95", "F95", "f03", "F03", "f08", "F08", "f", "F", &
+              "for", "FOR")
+            is_fortran_name = .true.
+        end select
+
+    end function is_fortran_name
 
     ! Expand file arguments: replace directories with their Fortran files
     subroutine expand_file_arguments(input_files, expanded_files)
@@ -392,14 +364,13 @@ contains
         character(len=:), allocatable, intent(out) :: expanded_files(:)
 
         character(len=:), allocatable :: temp_files(:)
-        integer :: i, dir_file_count
+        integer :: i
 
         if (.not. allocated(input_files)) return
 
         do i = 1, size(input_files)
-            if (path_is_directory(input_files(i))) then
-                call find_fortran_files_in_directory(input_files(i), temp_files, &
-                    dir_file_count)
+            if (folder_exists(trim(input_files(i)))) then
+                call find_fortran_files_in_directory(trim(input_files(i)), temp_files)
             else
                 call add_file_to_list(temp_files, trim(input_files(i)))
             end if

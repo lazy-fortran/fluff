@@ -7,6 +7,7 @@ license = "MIT"
 copyright = "Copyright 2025, Christopher Albert"
 
 [dependencies]
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "e5bd1bdcabea8c1adf078aa4ecb78d6529d586fc" }
 fortfront = { git = "https://github.com/lazy-fortran/fortfront.git", rev = "3371dfcbdd9d25504d59b286d8b81531e3560502" }
 
 [dev-dependencies]
