@@ -6,6 +6,7 @@ program test_ast_debug
     use fortfront_transform
     use fortfront_types
     use fortfront_compiler
+    use parser_api, only: parse_tokens
     implicit none
 
     type(ast_arena_t) :: arena
